@@ -11,7 +11,10 @@ import optuna
 from optuna.pruners import MedianPruner
 from optuna.samplers import TPESampler
 import warnings
+from dotenv import load_dotenv
+
 warnings.filterwarnings('ignore')
+load_dotenv()  # loads .env into os.environ
 
 # Set up MLflow tracking credentials for logging experiments
 import os

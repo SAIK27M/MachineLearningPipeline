@@ -11,6 +11,9 @@ from sklearn.model_selection import train_test_split,GridSearchCV
 from urllib.parse import urlparse
 
 
+from dotenv import load_dotenv
+load_dotenv()  # load variables from .env into environment
+
 import os
 
 # Load MLflow credentials from environment. Do NOT hardcode secrets in repository.
@@ -42,7 +45,7 @@ def train(data_path,model_path,random_state,n_estimators,max_depth):
     X=data.drop(columns=["Outcome"])
     y=data['Outcome']
 
-    mlflow.set_tracking_uri("https://dagshub.com/SAIK27M/mlpipeline.mlflow")
+    mlflow.set_tracking_uri(os.environ.get('MLFLOW_TRACKING_URI',''))
 
 
     ## start the MLFLOW run
