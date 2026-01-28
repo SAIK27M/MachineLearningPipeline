@@ -80,6 +80,25 @@ The `preprocess.py` script takes the raw data and cleans it up. It reads from `d
 
 `evaluate.py` loads the trained model and tests it on the data. It calculates metrics like accuracy, precision, recall, and logs everything to MLflow so you can see how well the model performed. This is where you decide if your model is actually good or if you need to tweak something.
 
+### For Adding Stages
+
+dvc stage add -n preprocess \
+    -p preprocess.input,preprocess.output \
+    -d src/preprocess.py -d data/raw/data.csv \
+    -o data/processed/data.csv \
+    python src/preprocess.py
+	
+	
+dvc stage add -n train \
+    -p train.data,train.model,train.random_state,train.n_estimators,train.max_depth \
+    -d src/train.py -d data/raw/data.csv \
+    -o models/model.pkl \
+    python src/train.py
+	
+dvc stage add -n evaluate \
+    -d src/evaluate.py -d models/model.pkl -d data/raw/data.csv \
+    python src/evaluate.py
+
 ## Running the Pipeline
 
 Run everything at once:
