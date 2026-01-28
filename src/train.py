@@ -11,9 +11,21 @@ from sklearn.model_selection import train_test_split,GridSearchCV
 from urllib.parse import urlparse
 
 
-os.environ['MLFLOW_TRACKING_URI']="https://dagshub.com/SAIK27M/mlpipeline.mlflow"
-os.environ['MLFLOW_TRACKING_USERNAME']="SAIK27M"
-os.environ["MLFLOW_TRACKING_PASSWORD"]="6307e7833192a4500f567d0ad9d4432c63d8b381"
+import os
+
+# Load MLflow credentials from environment. Do NOT hardcode secrets in repository.
+# Set these in your shell or a local `.env` file (not committed).
+mlflow_uri = os.environ.get('MLFLOW_TRACKING_URI')
+mlflow_user = os.environ.get('MLFLOW_TRACKING_USERNAME')
+mlflow_pwd = os.environ.get('MLFLOW_TRACKING_PASSWORD')
+if mlflow_uri:
+    os.environ['MLFLOW_TRACKING_URI'] = mlflow_uri
+else:
+    print('Warning: MLFLOW_TRACKING_URI not set. MLflow tracking may not work.')
+if mlflow_user:
+    os.environ['MLFLOW_TRACKING_USERNAME'] = mlflow_user
+if mlflow_pwd:
+    os.environ['MLFLOW_TRACKING_PASSWORD'] = mlflow_pwd
 
 def hyperparameter_tuning(X_train,y_train,param_grid):
     rf=RandomForestClassifier()
@@ -62,7 +74,7 @@ def train(data_path,model_path,random_state,n_estimators,max_depth):
 
         ## Log additional metrics \
         mlflow.log_metric("accuracy",accuracy)
-        mlflow.log_param("best_n_estimatios",grid_search.best_params_['n_estimators'])
+        mlflow.log_param("best_n_estimators",grid_search.best_params_['n_estimators'])
         mlflow.log_param("best_max_depth", grid_search.best_params_['max_depth'])
         mlflow.log_param("best_sample_split", grid_search.best_params_['min_samples_split'])
         mlflow.log_param("best_samples_leaf", grid_search.best_params_['min_samples_leaf'])

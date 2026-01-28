@@ -14,9 +14,20 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # Set up MLflow tracking credentials for logging experiments
-os.environ['MLFLOW_TRACKING_URI'] = "https://dagshub.com/SAIK27M/mlpipeline.mlflow"
-os.environ['MLFLOW_TRACKING_USERNAME'] = "SAIK27M"
-os.environ["MLFLOW_TRACKING_PASSWORD"] = "6307e7833192a4500f567d0ad9d4432c63d8b381"
+import os
+
+# Load MLflow credentials from environment. Do NOT hardcode secrets in repository.
+mlflow_uri = os.environ.get('MLFLOW_TRACKING_URI')
+mlflow_user = os.environ.get('MLFLOW_TRACKING_USERNAME')
+mlflow_pwd = os.environ.get('MLFLOW_TRACKING_PASSWORD')
+if mlflow_uri:
+    os.environ['MLFLOW_TRACKING_URI'] = mlflow_uri
+else:
+    print('Warning: MLFLOW_TRACKING_URI not set. MLflow tracking may not work.')
+if mlflow_user:
+    os.environ['MLFLOW_TRACKING_USERNAME'] = mlflow_user
+if mlflow_pwd:
+    os.environ['MLFLOW_TRACKING_PASSWORD'] = mlflow_pwd
 
 # Load model training parameters from the params.yaml configuration file
 params = yaml.safe_load(open("params.yaml"))["train"]
